@@ -1,0 +1,203 @@
+/* Container principal */
+.weather-container {
+  min-height: 100vh;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, -apple-system, sans-serif;
+  transition: background 0.3s ease;
+}
+
+/* Thèmes */
+.weather-container.day {
+  background: linear-gradient(135deg, #60a5fa, #3b82f6, #1d4ed8);
+}
+
+.weather-container.night {
+  background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+}
+
+/* Carte météo */
+.weather-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  width: 100%;
+  max-width: 380px; /* taille moyenne, pas trop petite */
+  margin: auto;
+  color: white;
+  text-align: center;
+}
+
+/* Sélecteur de thème */
+.theme-selector {
+  display: flex;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 4px;
+  margin-bottom: 16px;
+  justify-content: center;
+}
+
+.theme-button {
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  background: transparent;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.theme-button.active {
+  background: white;
+  color: #1e293b;
+}
+
+/* Horloge */
+.time-container {
+  margin-bottom: 16px;
+}
+
+.date {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.time {
+  font-size: 28px;
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+/* Recherche */
+.search-container {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.search-input {
+  flex: 1;
+  height: 38px;
+  border-radius: 10px;
+  padding: 0 12px;
+  font-size: 14px;
+  border: none;
+  outline: none;
+}
+
+.search-button {
+  padding: 8px 14px;
+  font-size: 14px;
+  border-radius: 10px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.search-button:hover {
+  background: #2563eb;
+}
+
+/* Météo principale */
+.weather-main {
+  margin-bottom: 16px;
+}
+
+.weather-icon {
+  font-size: 72px; /* assez gros pour être clair */
+  margin-bottom: 8px;
+}
+
+.temperature {
+  font-size: 42px;
+  font-weight: bold;
+  margin: 0 0 4px 0;
+}
+
+.location {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.description {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* Données supplémentaires */
+.data-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.data-item {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.data-icon {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.data-value {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.data-label {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* Loading */
+.loading {
+  text-align: center;
+  padding: 20px;
+}
+
+.loading-icon {
+  font-size: 36px;
+  animation: spin 2s linear infinite;
+}
+
+.loading-text {
+  font-size: 16px;
+  margin-top: 6px;
+}
+
+@keyframes spin {
+  from { transform: rotate(0); }
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .weather-card {
+    max-width: 480px;
+    padding: 24px;
+  }
+  .temperature {
+    font-size: 52px;
+  }
+  .weather-icon {
+    font-size: 96px;
+  }
+  .location {
+    font-size: 20px;
+  }
+}
